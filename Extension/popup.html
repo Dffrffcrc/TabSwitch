@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TabSwitch</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+<img src="icon-96.png" alt="">
+<h1>TabSwitch</h1>
+<button id="settings" type="button">Settings</button>
+</header>
+<main id="status" role="status" data-state="checking">
+<span class="light" aria-hidden="true"></span>
+<div>
+<strong id="title">Checking…</strong>
+<p id="detail"></p>
+</div>
+</main>
+<button id="fix" type="button" hidden></button>
+<script src="popup.js"></script>
+</body>
+</html>

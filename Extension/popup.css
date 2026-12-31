@@ -1,0 +1,88 @@
+:root {
+  color-scheme: light dark;
+  font: 13px -apple-system, system-ui, sans-serif;
+}
+
+body {
+  width: 264px;
+  margin: 0;
+  padding: 14px;
+  box-sizing: border-box;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+header img {
+  width: 26px;
+  height: 26px;
+}
+
+h1 {
+  flex: 1;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+button {
+  border: 0;
+  border-radius: 7px;
+  padding: 5px 10px;
+  font: inherit;
+  color: inherit;
+  background: rgb(127 127 127 / 0.2);
+}
+
+button:active {
+  background: rgb(127 127 127 / 0.36);
+}
+
+main {
+  display: flex;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.light {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: gray;
+}
+
+[data-state="ready"] .light {
+  background: #2ea36b;
+}
+
+[data-state="problem"] .light {
+  background: #e08a1e;
+}
+
+strong {
+  font-weight: 600;
+}
+
+p {
+  margin: 2px 0 0;
+  line-height: 1.35;
+  opacity: 0.7;
+}
+
+#fix {
+  width: 100%;
+  margin-top: 12px;
+  padding: 7px;
+  font-weight: 500;
+  color: white;
+  background: #14676c;
+}
+
+#fix:active {
+  background: #0d4a4e;
+}

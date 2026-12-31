@@ -1,0 +1,37 @@
+{
+  "manifest_version": 2,
+  "name": "TabSwitch",
+  "description": "Return to recently used Safari tabs from the keyboard.",
+  "version": "1.0",
+  "permissions": [
+    "tabs",
+    "storage",
+    "nativeMessaging",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "persistent": true
+  },
+  "icons": {
+    "48": "icon-48.png",
+    "96": "icon-96.png",
+    "128": "icon-128.png",
+    "256": "icon-256.png",
+    "512": "icon-512.png"
+  },
+  "browser_action": {
+    "default_title": "TabSwitch",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "toolbar-16.png",
+      "19": "toolbar-19.png",
+      "32": "toolbar-32.png",
+      "38": "toolbar-38.png",
+      "48": "toolbar-48.png",
+      "72": "toolbar-72.png"
+    }
+  }
+}
