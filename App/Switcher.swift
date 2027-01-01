@@ -46,7 +46,7 @@ final class Switcher {
     var hotKeys: [UInt32: (combination: UInt64, reference: EventHotKeyRef)] = [:]
     var timer: Timer?
     let strip = StripView()
-    let panel = NSPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+    var panel = NSPanel()
 
     func start() {
         send = { [self] name, info in
@@ -62,15 +62,6 @@ final class Switcher {
             send = { [log] name, info in log.notice("test \(name, privacy: .public) \(String(describing: info["id"] ?? ""), privacy: .public)") }
         }
         #endif
-        panel.level = .popUpMenu
-        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
-        panel.animationBehavior = .none
-        panel.isOpaque = false
-        panel.backgroundColor = .clear
-        panel.hasShadow = true
-        panel.hidesOnDeactivate = false
-        panel.acceptsMouseMovedEvents = true
-        panel.contentView = strip
         strip.hover = { [self] index in select(index) }
         strip.click = { [self] index in
             select(index)
@@ -296,6 +287,7 @@ final class Switcher {
         session = nil
         timer?.invalidate()
         timer = nil
+        if ended.visible, !panel.isOnActiveSpace { log.error("strip was not on the active space") }
         panel.orderOut(nil)
         if commit, ended.index > 0 {
             let chosen = ended.tabs[ended.index]
@@ -343,6 +335,19 @@ final class Switcher {
             return StripItem(title: tab.title.isEmpty ? (tab.host.isEmpty ? "Start Page" : tab.host) : tab.title, host: tab.host, thumbnail: images[0] ?? images[2], icon: images[1])
         }
         let size = strip.load(items, selected: active.index, width: visible.width - 32)
+        if !active.visible {
+            panel.contentView = nil
+            panel = NSPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+            panel.level = .popUpMenu
+            panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
+            panel.animationBehavior = .none
+            panel.isOpaque = false
+            panel.backgroundColor = .clear
+            panel.hasShadow = true
+            panel.hidesOnDeactivate = false
+            panel.acceptsMouseMovedEvents = true
+            panel.contentView = strip
+        }
         panel.setFrame(NSRect(x: (visible.midX - size.width / 2).rounded(), y: (visible.midY - size.height / 2).rounded(), width: size.width, height: size.height), display: true)
         panel.orderFrontRegardless()
         panel.invalidateShadow()
